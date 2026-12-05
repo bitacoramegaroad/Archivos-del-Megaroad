@@ -1,0 +1,44 @@
+name: Actualizar publicaciones.json
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.html", "tools/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: actualizar-publicaciones
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar los informes
+        uses: actions/checkout@v4
+
+      - name: Descargar la página
+        uses: actions/checkout@v4
+        with:
+          repository: bitacoramegaroad/bitacoramegaroad.github.io
+          token: ${{ secrets.PAGES_REPO_TOKEN }}
+          path: pagina
+
+      - name: Actualizar el JSON
+        run: python3 tools/build_publicaciones.py --src . --out pagina/data/publicaciones.json
+
+      - name: Subir el cambio a la página
+        working-directory: pagina
+        run: |
+          git add data/publicaciones.json
+          if git diff --cached --quiet; then
+            echo "Nada para subir."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar publicaciones.json (automático)"
+          git push
