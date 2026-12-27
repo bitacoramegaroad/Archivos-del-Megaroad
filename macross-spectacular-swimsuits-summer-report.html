@@ -20,15 +20,18 @@
       <p>¿Qué contiene? ¿Cuál es la idea? Léanlo aquí ustedes mismos jejeje.</p>
 	  
 	  <div style="width: 100%; max-width: 900px; margin: 20px auto; position: relative;" oncontextmenu="return false;">
-        <div style="position: absolute; top: 0; right: 0; width: 90px; height: 90px; z-index: 10;"></div>
-        <iframe 
-          src="https://drive.google.com/file/d/1y4xuiIwqRUNtzb_H8MJy5hoAj0ndqGWY/preview?usp=sharing" 
-          width="100%" 
-          height="700px" 
-          style="border: none; border-radius: 8px;"
-          sandbox="allow-scripts allow-same-origin">
-        </iframe>
-      </div>
+  <!-- Bloqueo del botón de ventana externa de Drive -->
+  <div style="position: absolute; top: 0; right: 0; width: 80px; height: 80px; z-index: 10;"></div>
+  
+  <iframe 
+    src="https://drive.google.com/file/d/1y4xuiIwqRUNtzb_H8MJy5hoAj0ndqGWY/preview" 
+    width="100%" 
+    height="700" 
+    style="border: none; border-radius: 8px; display: block;"
+    allow="autoplay">
+  </iframe>
+</div>
+
 	  
   </article>
 </body>
