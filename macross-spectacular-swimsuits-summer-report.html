@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Macross Spectacular Swimsuits Summer Report! | La Bitácora del Megaroad</title>
+  <meta name="bm:title" content="Macross Spectacular Swimsuits Summer Report!">
+  <meta name="bm:id" content="macross-spectacular-swimsuits-summer-report">
+  <meta name="bm:author" content="Bluegazer - Marty Ikaruss">
+  <meta name="bm:category" content="Fanworks/Arte 3D">
+  <meta name="bm:date" content="30/12/2026">
+  <meta name="bm:franchises" content="macross">
+  <meta name="bm:tags" content="fanart | fanzine | misa | claudia | minmay | kim | vanessa | shammy | milia | jamis">
+  
+  <style>
+    .fanzine-viewer {
+      max-width: 750px;
+      margin: 2rem auto;
+      border: 3px solid #222;
+      border-radius: 8px;
+      background-color: #111;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    .viewer-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 450px;
+      background-color: #1a1a1a;
+    }
+
+    .viewer-stage img {
+      display: none;
+      max-width: 100%;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .viewer-stage img.active {
+      display: block;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 1.8rem;
+      font-weight: bold;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+      z-index: 10;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(0, 102, 204, 0.9);
+    }
+
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+
+    .viewer-footer {
+      background-color: #222;
+      color: #eee;
+      text-align: center;
+      padding: 0.6rem;
+      font-family: sans-serif;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Macross Spectacular Swimsuits Summer Report!</h1>
+  <article class="document-content">
+    <p class="document-author"><strong>Autor:</strong> Bluegazer - Marty Ikaruss</p>
+    <p>Otro proyecto mas que ahora subimos en su versión web exclusivo de la Bitacora del Megaroad. Son de esas cosas que nos quedaban en el tintero. Lo pensamos originalmente para imprimirlo y que puedan disfrutarlo en físico, pero esas cosas a veces no llegan a concretarse. Así que generamos esta versión web para disfrute de todos..</p>
+    <p>¿Qué contiene? ¿Cuál es la idea? Léanlo aquí ustedes mismos jejeje.</p>
+
+    <!-- INICIO DEL VISOR -->
+    <div class="fanzine-viewer">
+      <div class="viewer-stage" id="visor-imagenes">
+        <button class="nav-btn prev-btn" onclick="cambiarImagen(-1)" aria-label="Anterior">&#10094;</button>
+        <!-- Las imágenes se generan automáticamente desde la lista de IDs de abajo -->
+        <button class="nav-btn next-btn" onclick="cambiarImagen(1)" aria-label="Siguiente">&#10095;</button>
+      </div>
+
+      <div class="viewer-footer">
+        Página <span id="pagina-actual">1</span> de <span id="total-paginas">1</span>
+      </div>
+    </div>
+    <!-- FIN DEL VISOR -->
+
+  </article>
+
+  <script>
+    // PEGA AQUÍ LOS IDs DE GOOGLE DRIVE EN ORDEN (entre comillas y separados por coma)
+    const idsImagenes = [
+      "1hHQUmr3SN-_ytOj6ziNlMSm-XJk4Tqn_",
+      "1NrjI81FrIRlhsNyDdcmSwIlCctdMs5_M",
+      "1WKmusboSFKGrBdRrfg-4MoCwa5aiScUQ",
+	  "1yyeJS5HEhf5LXv3dvSBALoJ6ZzeYFMoM",
+	  "1ChLnetS8SKBP1b3z3EzT9k6KNEpu7vps",
+	  "1V-GbK0z08zUN1HU1N8dDeUtkETFrqRmZ",
+	  "1A08fF99m_Li8ctd31rXsCLTBC0o26oXl",
+	  "11nMv43DrHg9xkpHf0JR3G5WcrQd1E095",
+	  "1fVAJDjafhO1-OBptbeRLTTGJ9OSo7S7V",
+	  "1HqCUPkg8ZcoivcZJyyE_V8wVlxyc_w21",
+	  "1FfKBnfKXhdqTXgTcEHaHxWXJ1Mpmr6WH",
+	  "131bo1dM_0mtkFLuXz2BhbrGkXnJ_JSlg",
+	  "1SEJPSUgeueixYS2XtM-ReGA-iMKioISI",
+	  "1Zzr7fymTVMwJE8x58NX8ZHQ6HGa8Ms9-",
+	  "1qb31zO4bclh0azShxgQGdiGCiSmMG6Z5",
+	  "1mWGMhgyiHQRsu1EMeNEvPc3qtNivemB7",
+	  "1LhOYskeyBeUX8A_kHAMJFGKySn9E6yvN",
+	  "132D2BxxqsMYG1L5nTeGga1cNNbzGDnfc",
+	  "19rMQB9S4Q-ztXrYugk4vYvVR7998RZhx",
+	  "1N2jQ9LNOJk5Cjrc4p9BEFqCX6psiewj0",
+    ];
+
+    const visor = document.getElementById('visor-imagenes');
+    const btnSiguiente = visor.querySelector('.next-btn');
+    const spanActual = document.getElementById('pagina-actual');
+    const spanTotal = document.getElementById('total-paginas');
+    let indiceActual = 0;
+
+    // Crea cada etiqueta <img> con el formato https://googleusercontent.com
+    idsImagenes.forEach((id, i) => {
+      const img = document.createElement('img');
+      img.src = "https://lh3.googleusercontent.com/d/" + id.trim();
+      img.alt = "Página " + (i + 1);
+      img.decoding = "async";
+      if (i === 0) {
+        img.classList.add('active');
+      } else {
+        img.loading = "lazy";
+      }
+      visor.insertBefore(img, btnSiguiente);
+    });
+
+    const imagenes = visor.querySelectorAll('img');
+    spanTotal.textContent = imagenes.length;
+
+    function mostrarImagen(indice) {
+      if (imagenes.length === 0) return;
+      if (indice >= imagenes.length) indiceActual = 0;
+      else if (indice < 0) indiceActual = imagenes.length - 1;
+      else indiceActual = indice;
+
+      imagenes.forEach(img => img.classList.remove('active'));
+      imagenes[indiceActual].classList.add('active');
+      spanActual.textContent = indiceActual + 1;
+    }
+
+    function cambiarImagen(direccion) {
+      mostrarImagen(indiceActual + direccion);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') cambiarImagen(1);
+      if (e.key === 'ArrowLeft') cambiarImagen(-1);
+    });
+  </script>
+</body>
+</html>
